@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Battery Tracker",
+        "description": "Track battery changes for every sensor with the battery device class. No configuration is needed."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Battery Tracker is already configured. Only one instance is allowed."
+    }
+  },
+  "services": {
+    "set_battery_changed_date": {
+      "name": "Set battery changed date",
+      "description": "Updates the last battery change date of a battery sensor.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The battery sensor whose battery was changed."
+        },
+        "changed_at": {
+          "name": "Changed at",
+          "description": "Date and time of the change. Defaults to now."
+        }
+      }
+    },
+    "dismiss_probable_change": {
+      "name": "Dismiss probable battery change",
+      "description": "Ignores the probable battery change suggested for a battery sensor, without setting a date.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The battery sensor."
+        }
+      }
+    }
+  }
+}

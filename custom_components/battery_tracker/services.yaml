@@ -17,6 +17,15 @@ set_battery_changed_date:
       selector:
         datetime:
 
-cleanup_duplicates:
-  name: Cleanup Duplicates
-  description: "Nettoie les entités dupliquées (suite au bug de la boucle infinie) de la base de données Home Assistant."
+dismiss_probable_change:
+  name: Dismiss probable battery change
+  description: "Ignores the probable battery change suggested for a battery sensor, without setting a date."
+  fields:
+    entity_id:
+      name: Entity
+      description: "The entity_id of the battery sensor."
+      required: true
+      example: "sensor.living_room_motion_sensor_battery"
+      selector:
+        entity:
+          device_class: battery

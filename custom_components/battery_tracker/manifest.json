@@ -1,0 +1,16 @@
+{
+  "domain": "battery_tracker",
+  "name": "Battery Tracker",
+  "codeowners": [
+    "@padrien51"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/padrien51/battery_tracker",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/padrien51/battery_tracker/issues",
+  "version": "1.3.0"
+}

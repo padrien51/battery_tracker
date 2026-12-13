@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Battery Tracker",
+        "description": "Suit les changements de piles de tous les capteurs de classe batterie. Aucune configuration n'est nécessaire."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Battery Tracker est déjà configuré. Une seule instance est autorisée."
+    }
+  },
+  "services": {
+    "set_battery_changed_date": {
+      "name": "Définir la date de changement de pile",
+      "description": "Met à jour la date du dernier changement de pile d'un capteur de batterie.",
+      "fields": {
+        "entity_id": {
+          "name": "Entité",
+          "description": "Le capteur de batterie dont la pile a été changée."
+        },
+        "changed_at": {
+          "name": "Changée le",
+          "description": "Date et heure du changement. Par défaut : maintenant."
+        }
+      }
+    },
+    "dismiss_probable_change": {
+      "name": "Ignorer le changement de pile probable",
+      "description": "Ignore le changement de pile suggéré pour un capteur de batterie, sans enregistrer de date.",
+      "fields": {
+        "entity_id": {
+          "name": "Entité",
+          "description": "Le capteur de batterie."
+        }
+      }
+    }
+  }
+}

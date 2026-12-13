@@ -17,22 +17,26 @@ Cette intégration pour Home Assistant vous aide à suivre l'historique des chan
 
 ## Installation
 
-1.  Copiez le dossier `custom_components/battery_tracker/` de ce projet dans le dossier `custom_components/` de votre installation Home Assistant.
-2.  Copiez le dossier `www/battery-tracker-card/` de ce projet dans le dossier `www/` de votre installation Home Assistant. S'il n'existe pas, créez le dossier `www` à la racine de votre configuration.
-3.  Redémarrez Home Assistant.
+### Via HACS (recommandé)
+
+1.  Dans HACS, ouvrez le menu (3 points) > **Dépôts personnalisés**.
+2.  Ajoutez `https://github.com/padrien51/battery_tracker` avec le type **Intégration**.
+3.  Recherchez "**Battery Tracker**" dans HACS, téléchargez-le, puis redémarrez Home Assistant.
+
+### Manuelle
+
+1.  Copiez le dossier `custom_components/battery_tracker/` de ce projet dans le dossier `custom_components/` de votre configuration Home Assistant.
+2.  Redémarrez Home Assistant.
+
+La carte Lovelace est fournie avec l'intégration : rien d'autre à copier.
 
 ## Configuration
 
-1.  **Ajout de l'intégration :**
-    - Allez dans **Paramètres > Appareils et services**.
-    - Cliquez sur **Ajouter une intégration** et recherchez "**Battery Tracker**".
-    - Suivez les instructions pour l'ajouter.
+1.  Allez dans **Paramètres > Appareils et services**.
+2.  Cliquez sur **Ajouter une intégration** et recherchez "**Battery Tracker**".
+3.  Validez. Aucune option n'est nécessaire.
 
-2.  **Ajout de la ressource Lovelace :**
-    - Allez dans **Paramètres > Tableaux de bord**.
-    - Cliquez sur le menu en haut à droite (3 points) et sélectionnez **Ressources**.
-    - Cliquez sur **Ajouter une ressource**.
-    - Entrez l'URL : `/local/battery-tracker-card/battery-tracker-card.js` et sélectionnez le type **Module JavaScript**.
+La carte est chargée automatiquement par l'intégration (servie depuis `/battery_tracker/battery-tracker-card.js`). Il n'est **pas** nécessaire d'ajouter une ressource Lovelace. Si vous aviez ajouté l'ancienne ressource `/local/battery-tracker-card/battery-tracker-card.js`, supprimez-la (**Paramètres > Tableaux de bord > Ressources**) pour éviter un chargement en double.
 
 ## Utilisation
 

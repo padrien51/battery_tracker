@@ -103,6 +103,23 @@ class BatteryTrackerCard extends HTMLElement {
       .last-changed .absolute-date {
         color: var(--primary-text-color);
       }
+      .suggestion {
+        flex-basis: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(var(--rgb-primary-color, 3, 169, 244), 0.08);
+        color: var(--primary-text-color);
+        font-size: 0.9em;
+      }
+      .suggestion-actions {
+        display: flex;
+        gap: 8px;
+      }
       
       /* Modern button style */
       .action-button {
@@ -212,6 +229,8 @@ class BatteryTrackerCard extends HTMLElement {
           last_known_battery_level: lastKnownLevelState ? lastKnownLevelState.state : null,
           last_changed_iso: companionEntity.state,
           original_entity_id: originalId,
+          probable_change_at: lastKnownLevelState ? lastKnownLevelState.attributes.probable_change_at : null,
+          probable_change_from: lastKnownLevelState ? lastKnownLevelState.attributes.probable_change_from : null,
         });
       });
 
@@ -313,6 +332,7 @@ class BatteryTrackerCard extends HTMLElement {
 
         row.appendChild(iconNameContainer);
         row.appendChild(controlsContainer);
+        if (entity.probable_change_at) row.appendChild(this._buildSuggestion(entity));
         areaGroup.appendChild(row);
       });
       
@@ -332,11 +352,47 @@ class BatteryTrackerCard extends HTMLElement {
     return { icon, color };
   }
 
+  _buildSuggestion(entity) {
+    // A low -> full jump was seen: suggest a change, written only on confirmation.
+    const box = document.createElement('div');
+    box.className = 'suggestion';
+
+    const text = document.createElement('span');
+    const when = new Date(entity.probable_change_at).toLocaleDateString();
+    const from = entity.probable_change_from != null ? ` (remontée depuis ${Math.round(entity.probable_change_from)}%)` : '';
+    text.textContent = `Changement de pile probable le ${when}${from} ?`;
+
+    const actions = document.createElement('div');
+    actions.className = 'suggestion-actions';
+    const ignore = document.createElement('button');
+    ignore.className = 'action-button cancel-button';
+    ignore.textContent = 'Ignorer';
+    ignore.addEventListener('click', () => this._hass.callService('battery_tracker', 'dismiss_probable_change', {
+      entity_id: entity.original_entity_id,
+    }));
+    const confirm = document.createElement('button');
+    confirm.className = 'action-button confirm-button';
+    confirm.textContent = 'Confirmer';
+    confirm.addEventListener('click', () => this._hass.callService('battery_tracker', 'set_battery_changed_date', {
+      entity_id: entity.original_entity_id,
+      changed_at: entity.probable_change_at,
+    }));
+    actions.appendChild(ignore);
+    actions.appendChild(confirm);
+
+    box.appendChild(text);
+    box.appendChild(actions);
+    return box;
+  }
+
   _openDatePicker(entity) {
     this._editingEntityId = entity.original_entity_id;
     const dialog = this.shadowRoot.querySelector('.dialog-overlay');
     const dateInput = dialog.querySelector('input[type="date"]');
-    dateInput.value = new Date().toISOString().slice(0, 10);
+    // Today's date in the browser's local time zone (toISOString() gives the UTC date).
+    const today = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    dateInput.value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
     dialog.style.display = 'flex';
   }
 
