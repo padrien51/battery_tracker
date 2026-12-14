@@ -1,7 +1,7 @@
 # Battery Tracker pour Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
-![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)
+![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-03A9F4.svg)
 
 Suivez l'historique des changements de piles de tous vos capteurs sur batterie, avec une carte Lovelace dédiée, regroupée par pièce, installée en même temps que l'intégration.
@@ -60,6 +60,24 @@ title: Suivi des Piles
 ```
 
 La carte liste vos capteurs par pièce. Le bouton **Changée** ouvre une boîte de dialogue pour confirmer ou modifier la date du changement. Quand une suggestion apparaît sous un capteur, **Confirmer** enregistre la date proposée et **Ignorer** la fait disparaître sans rien modifier.
+
+#### Choisir la disposition
+
+L'option `layout` choisit l'affichage. Elle est aussi disponible dans l'éditeur visuel de la carte (champ « Disposition »).
+
+| `layout` | Rendu |
+|---|---|
+| `list` (défaut) | Liste épurée : une ligne par pile avec barre de niveau, groupée par pièce |
+| `tiles` | Tuiles avec jauge circulaire, triées de la plus faible à la plus chargée |
+| `dashboard` | Tableau de bord : résumé, piles à remplacer en tête, pièces repliables |
+| `visual` | Grosses icônes de pile, groupées par pièce |
+| `classic` | L'ancien affichage |
+
+```yaml
+type: custom:battery-tracker-card
+title: Suivi des Piles
+layout: dashboard
+```
 
 ### Les services
 
